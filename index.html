@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>控盘雷达 · Binance Market</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23338ced' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23338ced'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" class="logo" aria-hidden="true"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="7"/><path d="M16 16 L27 9"/></svg>
+    <div>
+      <div class="title">控盘雷达</div>
+      <div class="subtitle">Binance Alpha · 永续 · 未上现货 · 每分钟更新</div>
+    </div>
+  </div>
+  <div class="status" id="status"></div>
+  <div class="actions">
+    <span class="refresh" id="refresh" title="采集程序每分钟更新数据；本地页面每 60 秒、网页版每 2 分钟重新读取"></span>
+    <button class="icon-btn" id="notifyBtn" title="新信号桌面通知" aria-label="新信号桌面通知">🔕</button>
+    <button class="icon-btn" id="themeBtn" title="切换深色/浅色" aria-label="切换深色/浅色">◐</button>
+  </div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<nav class="tabs" id="tabs" role="tablist"></nav>
+
+<section class="toolbar">
+  <input id="search" type="search" placeholder="搜索币种 / 合约地址…" autocomplete="off">
+  <span id="sigFilters">
+    <select id="sideFilter" aria-label="方向"><option value="">全部方向</option><option value="long">只看做多</option><option value="other">只看风险 / 观察</option></select>
+    <select id="marketFilter" aria-label="市场"><option value="">全部市场</option><option value="合约">合约</option><option value="Alpha">Alpha 现货</option></select>
+  </span>
+  <span id="coinFilters">
+    <select id="chainFilter" aria-label="按链筛选"><option value="">全部链</option></select>
+    <label class="chk"><input type="checkbox" id="hideBoth"> 隐藏「两边都高」</label>
+  </span>
+  <span class="count" id="rowCount"></span>
+</section>
+
+<main id="view"></main>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-inner" id="drawerBody"></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<footer class="foot">
+  数据来自币安合约和币安 Web3 的免费公开接口；信号规则经过 14 个月历史回测并在模拟盘前向跟踪。只是统计参考，<b>不是交易建议</b>。
+</footer>
+
+<script src="data/latest.js"></script>
+<script src="data/backtest.js" onerror="void 0"></script>
+<script src="app.js"></script>
+</body>
+</html>
